@@ -42,33 +42,47 @@
     section { padding-left: 12px !important; padding-right: 12px !important; }
     [data-section-pad] { padding-left: 12px !important; padding-right: 12px !important; padding-top: 52px !important; padding-bottom: 0 !important; }
 
-    /* Chapter 1 cards: icon left, title right, text + button full-width below */
-    [data-card] { padding: 14px 12px !important; display: flex !important; flex-direction: column !important; }
-    [data-card] > div:first-child { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; margin-bottom: 8px !important; width: 100% !important; }
+    /* ── Chapter 1 cards: SINGLE COLUMN so text gets full width ── */
+    [data-cards-grid] { grid-template-columns: 1fr !important; }
+
+    /* Chapter card layout: icon + title in row, rest below full-width */
+    [data-card] { padding: 16px 14px !important; }
+    [data-card] > div:first-child { flex-direction: row !important; align-items: center !important; margin-bottom: 10px !important; }
     [data-card] > div:first-child > div:first-child { flex: none !important; }
     [data-card] > div:first-child > div:last-child { flex: 1 !important; min-width: 0 !important; }
-    [data-card] > div:first-child h4 { font-size: 13px !important; white-space: normal !important; word-break: break-word !important; }
-    [data-card] > div:first-child div[style*="font-size:12px"] { font-size: 11px !important; white-space: normal !important; }
-    [data-card] > button { width: 100% !important; justify-content: flex-start !important; margin-top: 6px !important; }
+    [data-card] > button { width: 100% !important; justify-content: center !important; }
 
-    /* Keep card grids 2-col */
-    [style*="grid-template-columns:repeat(2,1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
-    [style*="grid-template-columns:repeat(4,1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+    /* Chips inside chapter 1 cards: one row, wrap allowed */
+    [data-card] [style*="flex-wrap:wrap"] { flex-direction: row !important; flex-wrap: wrap !important; }
+    [data-card] [style*="flex-wrap:wrap"] > span { white-space: nowrap !important; font-size: 11px !important; padding: 4px 8px !important; }
 
-    /* Property/IIS flex rows: keep side by side, compress */
+    /* ── Sources cards: stack layout for mobile ── */
+    /* Make the card go column so content gets full width */
+    section#sources a[style*="gap:16px"],
+    section#sources div[style*="gap:16px"] {
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+    /* But keep icon + title in a row */
+    section#sources a[style*="gap:16px"] > span:first-child,
+    section#sources div[style*="gap:16px"] > span:first-child { flex: none !important; }
+    section#sources a[style*="gap:16px"] > span[style*="flex:1"],
+    section#sources div[style*="gap:16px"] > span[style*="flex:1"] { width: 100% !important; }
+    /* Move "инструкция ↗" to inline after title */
+    section#sources a[style*="gap:16px"] > span[style*="white-space:nowrap"],
+    section#sources div[style*="gap:16px"] > span[style*="white-space:nowrap"] {
+      align-self: flex-start !important;
+      margin-top: -8px !important;
+    }
+    /* Chips in sources: one row */
+    section#sources [style*="flex-wrap:wrap"] { flex-direction: row !important; flex-wrap: wrap !important; }
+    section#sources [style*="flex-wrap:wrap"] > span { white-space: nowrap !important; font-size: 11px !important; }
+
+    /* Keep property/IIS flex rows side by side */
     [style*="display:flex"][style*="gap:14px"] > div[style*="flex:1"] { min-width: 0 !important; }
     div[style*="flex:1"][style*="flex-direction:column"] h4 { font-size: 13px !important; }
     div[style*="flex:1"][style*="flex-direction:column"] div[style*="font-size:12px"] { font-size: 10px !important; }
     div[style*="flex:1"][style*="flex-direction:column"] button { width: 100% !important; justify-content: center !important; }
-
-    /* Sources cards: text full-width, chips on one row */
-    a[style*="display:flex; gap:16px"],
-    div[style*="display:flex; gap:16px"] { flex-direction: row !important; }
-    a[style*="display:flex; gap:16px"] > div:last-child,
-    div[style*="display:flex; gap:16px"] > div:last-child { flex: 1 !important; min-width: 0 !important; }
-    /* Chips: one row with wrap */
-    div[style*="flex-wrap:wrap"][style*="gap:6px"] { flex-direction: row !important; flex-wrap: wrap !important; }
-    div[style*="flex-wrap:wrap"][style*="gap:6px"] > span { white-space: nowrap !important; }
 
     /* Calculator */
     [data-calc-grid] { grid-template-columns: 1fr 1fr !important; }
@@ -81,6 +95,16 @@
   @media (max-width: 400px) {
     [data-hero-stats] { grid-template-columns: repeat(2, 1fr) !important; }
     [data-hero-stats] > * { padding: 8px 6px !important; }
+  }
+
+  /* Kill host step-card wrapper around calculator */
+  #calculator { background: transparent !important; border: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+  div:has(> #calculator) { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+
+  @media (max-width: 400px) {
+    /* Very small phones: single stat column */
+    [data-hero-stats] { grid-template-columns: repeat(2, 1fr) !important; }
+    [data-hero-stats] > div { padding: 12px 10px !important; }
   }
 </style>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56"><rect width="80" height="56" fill="#EEF4FF"/><rect x="12" y="14" width="56" height="28" rx="6" fill="#4E7BF5" opacity=".18"/><text x="40" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#4E7BF5" font-family="sans-serif">₽</text></svg></template>
@@ -223,10 +247,10 @@
 
     <!-- Spouse advice -->
     <!-- 4 info cards 2x2 -->
-    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:14px;">
+    <div data-cards-grid="" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:14px;">
 
       <!-- Card 1: Medical -->
-      <div data-reveal="" data-stagger="0" style="background:rgba(255,255,255,0.65); backdrop-filter:blur(24px) saturate(160%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; padding:20px; box-shadow:0 8px 32px rgba(78,123,245,0.08); display:flex; flex-direction:column;">
+      <div data-card="" data-reveal="" data-stagger="0" style="background:rgba(255,255,255,0.65); backdrop-filter:blur(24px) saturate(160%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; padding:20px; box-shadow:0 8px 32px rgba(78,123,245,0.08); display:flex; flex-direction:column;">
         <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
           <div style="display:flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:13px; background:#ECFDF5; font-size:22px; flex:none;">🏥</div>
           <div>
@@ -238,7 +262,7 @@
       </div>
 
       <!-- Card 2: Drugs -->
-      <div data-reveal="" data-stagger="1" style="background:rgba(255,255,255,0.65); backdrop-filter:blur(24px) saturate(160%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; padding:20px; box-shadow:0 8px 32px rgba(78,123,245,0.08); display:flex; flex-direction:column; gap:12px;">
+      <div data-card="" data-reveal="" data-stagger="1" style="background:rgba(255,255,255,0.65); backdrop-filter:blur(24px) saturate(160%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; padding:20px; box-shadow:0 8px 32px rgba(78,123,245,0.08); display:flex; flex-direction:column; gap:12px;">
         <div style="display:flex; align-items:center; gap:12px;">
           <div style="display:flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:13px; background:#ECFDF5; font-size:22px; flex:none;">💊</div>
           <div>
@@ -322,7 +346,7 @@
       </sc-if>
 
       <!-- Card 3: Education -->
-      <div data-reveal="" data-stagger="2" style="background:rgba(255,255,255,0.65); backdrop-filter:blur(24px) saturate(160%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; padding:20px; box-shadow:0 8px 32px rgba(78,123,245,0.08); display:flex; flex-direction:column;">
+      <div data-card="" data-reveal="" data-stagger="2" style="background:rgba(255,255,255,0.65); backdrop-filter:blur(24px) saturate(160%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; padding:20px; box-shadow:0 8px 32px rgba(78,123,245,0.08); display:flex; flex-direction:column;">
         <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
           <div style="display:flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:13px; background:#EFF6FF; font-size:22px; flex:none;">🎓</div>
           <div>
@@ -334,7 +358,7 @@
       </div>
 
       <!-- Card 4: Sport -->
-      <div data-reveal="" data-stagger="3" style="background:rgba(255,255,255,0.65); backdrop-filter:blur(24px) saturate(160%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; padding:20px; box-shadow:0 8px 32px rgba(78,123,245,0.08); display:flex; flex-direction:column;">
+      <div data-card="" data-reveal="" data-stagger="3" style="background:rgba(255,255,255,0.65); backdrop-filter:blur(24px) saturate(160%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; padding:20px; box-shadow:0 8px 32px rgba(78,123,245,0.08); display:flex; flex-direction:column;">
         <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
           <div style="display:flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:13px; background:#FFF7ED; font-size:22px; flex:none;">🏋️</div>
           <div>
@@ -1061,7 +1085,8 @@
 <footer style="position:relative; z-index:1; padding:80px 24px 64px; display:flex; flex-direction:column; align-items:center; text-align:center; margin-top:40px;">
   <div data-reveal="" style="max-width:520px;">
     <a href="https://t.me/marina_neurobuh" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px; padding:14px 26px; border-radius:24px; background:#4E7BF5; color:#fff; text-decoration:none; font-weight:600; font-size:15px; box-shadow:0 10px 28px rgba(78,123,245,0.32); transition:transform .2s, filter .2s;" style-hover="transform:translateY(-2px); filter:brightness(1.05);">✈️ Нужны услуги бухгалтера? Нажмите</a>
-    <p style="font-size:12.5px; color:#94A3B8; margin:28px 0 0;">© 2026 · Информация носит ознакомительный характер</p>
+    <p style="font-size:13.5px; color:#64748B; margin:20px 0 6px;">Канал НейроБухгалтерия <a href="https://t.me/neurobuh" target="_blank" rel="noopener" style="color:#4E7BF5; text-decoration:none; font-weight:600;">https://t.me/neurobuh ↗</a></p>
+    <p style="font-size:12.5px; color:#94A3B8; margin:0;">© 2026 · Информация носит ознакомительный характер</p>
   </div>
 </footer>
 </x-dc>
